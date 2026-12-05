@@ -1,6 +1,6 @@
 {
   "name": "@hackariens/flutter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Template de nouveau projet flutter",
   "scripts": {
     "release": "release-it",
