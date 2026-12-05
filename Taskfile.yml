@@ -41,9 +41,6 @@ tasks:
       vars:
         IGNORE_DIR: "taskfiles,apps"
     - task: lint:action
-    - task: lint:docker
-      vars:
-        DOCKERCOMPOSEFILE: "docker-compose.yml"
 
   info:
     desc: "Affiche les informations du projet avec les variables d'environnement"
@@ -64,27 +61,34 @@ tasks:
     - task: default
 
   create:apps:
-    desc: "Construit l'image Docker pour l'environnement de développement Flutter"
-    silent: true
+    desc: "Crée une nouvelle application Flutter dans apps (sans Docker)"
+    preconditions:
+    - sh: command -v flutter
+      msg: "Flutter n'est pas installé. Veuillez l'installer (https://flutter.dev)"
     cmds:
     - |
-      echo "🏗️ Construction de l'image Docker avec Flutter {{.FLUTTER_VERSION}}..."
-      docker build \
-        --build-arg FLUTTER_VERSION={{.FLUTTER_VERSION}} \
-        -t flutter-dev:latest \
-        -t flutter-dev:{{.FLUTTER_VERSION}} \
-        .
-      echo "✅ Image Docker construite avec succès!"
+      if [ -f apps/pubspec.yaml ]; then
+        echo "✅ L'application apps/ existe déjà"
+      else
+        echo "🚀 Création de l'application Flutter dans apps/..."
+        flutter create apps
+        echo "✅ Application Flutter créée dans apps/"
+      fi
 
   new:apps:
-    desc: "Crée une nouvelle application Flutter dans le répertoire apps"
-    silent: true
+    desc: "Alias de create:apps (sans Docker)"
     cmds:
-    - |
-      echo "🚀 Création d'une nouvelle application Flutter avec la version {{.FLUTTER_VERSION}}..."
-      docker run --rm -it \
-        -v $PWD:/app \
-        -e FLUTTER_VERSION={{.FLUTTER_VERSION}} \
-        flutter-dev:{{.FLUTTER_VERSION}} \
-        flutter create apps
-      echo "✅ Application Flutter créée dans le répertoire apps!"
+    - task: create:apps
+
+  hooks:install:
+    desc: "Active les hooks Git versionnés (.githooks)"
+    cmds:
+    - git config core.hooksPath .githooks
+    - chmod +x .githooks/*
+    - echo "✅ Hooks Git activés (.githooks)"
+
+  hooks:uninstall:
+    desc: "Désinstalle les hooks Git (revient aux hooks par défaut)"
+    cmds:
+    - git config --unset core.hooksPath || true
+    - echo "✅ Hooks Git désinstallés"

@@ -1,0 +1,9 @@
+self-hosted-runner:
+  labels: []
+
+config-variables: null
+
+paths:
+  .github/workflows/**/*.yml:
+    ignore:
+      - 'label "ubuntu-26.04" is unknown'

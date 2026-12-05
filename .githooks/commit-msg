@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Minimal conventional-commit check (no commitlint dependency)
+set -euo pipefail
+
+msg_file="$1"
+# Strip comment lines
+msg=$(grep -v '^[[:space:]]*#' "$msg_file" | sed '/^[[:space:]]*$/d' | head -n1)
+
+# Allow merge/revert commits
+case "$msg" in
+  Merge*|Revert*) exit 0 ;;
+esac
+
+if [ -z "$msg" ]; then
+  echo "❌ commit-msg: empty commit message" >&2
+  exit 1
+fi
+
+if ! printf '%s' "$msg" | grep -Eq '^(feat|fix|chore|docs|refactor|test|ci|build|perf|style|revert)(\([^)]+\))?!?: .+'; then
+  echo "❌ commit-msg: message must follow Conventional Commits (type: subject)" >&2
+  echo "   e.g. feat(scope): add thing" >&2
+  exit 1
+fi

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# ponytail: runs the full CI lint gate locally before each commit
+set -euo pipefail
+
+echo "🔍 pre-commit: task lint:all"
+task lint:all

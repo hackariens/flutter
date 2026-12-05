@@ -1,11 +1,11 @@
-# Welcome to @hackariens/flutter 👋
+# @hackariens/flutter 👋
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?cacheSeconds=2592000)
 ![Documentation](https://img.shields.io/badge/documentation-yes-brightgreen.svg)
 [![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/hackariens/flutter/graphs/commit-activity)
 ![Continuous Integration](https://github.com/hackariens/flutter/actions/workflows/ci.yml/badge.svg?branch=develop)
 
-> Template d'un nouveau projet flutter
+> Template d'un nouveau projet Flutter
 
 ## 🏠 [Homepage](https://github.com/hackariens/flutter#readme)
 
@@ -13,30 +13,56 @@
 ![All Contributors](https://img.shields.io/badge/all_contributors-5-orange.svg?style=flat-square)
 <!-- ALL-CONTRIBUTORS-BADGE:END -->
 
-## Need
-
-Software:
+## Prérequis
 
 - [task](https://taskfile.dev/)
-- [nodejs](https://nodejs.org/)
-- [flutter](https://flutter.dev/)
+- [Node.js](https://nodejs.org/)
+- [Flutter](https://flutter.dev/)
 
-## Download
+## Téléchargement
 
 ```sh
 git clone --recursive git@github.com:hackariens/flutter.git flutter
 cd flutter
 ```
 
-## Environnment
+## Environnement
 
-Edit .env with .env.example
+```sh
+cp .env.example .env
+```
 
-## Install
+Éditer `.env` selon vos besoins.
+
+## Installation
 
 ```sh
 npm install
+task create:apps   # crée apps/ si absent (sans Docker)
 ```
+
+## Commandes utiles
+
+```sh
+task lint:all       # lint YAML, Markdown, Actions
+task hooks:install  # active les hooks Git (.githooks)
+```
+
+Dans `apps/` :
+
+```sh
+flutter pub get
+flutter analyze
+flutter test
+```
+
+## Hooks Git
+
+```sh
+task hooks:install
+```
+
+Active les hooks versionnés dans `.githooks/` (pre-commit : `task lint:all`, commit-msg : Conventional Commits).
 
 ## Author
 
@@ -50,10 +76,7 @@ npm install
 ## 🤝 Contributing
 
 Contributions, issues and feature requests are welcome!
-Feel free to check
-[issues page](https://github.com/hackariens/flutter/issues).
-You can also take a look at the
-[contributing guide](https://github.com/hackariens/flutter/blob/develop/CONTRIBUTING.md).
+Feel free to check the [issues page](https://github.com/hackariens/flutter/issues).
 
 ## Show your support
 
@@ -63,13 +86,11 @@ Give a ⭐️ if this project helped you!
 
 Copyright © 2019 [koromerzhin](https://github.com/koromerzhin).
 
-This project is
-[MIT](https://github.com/hackariens/flutter/blob/develop/LICENSE) licensed.
+This project is [MIT](https://github.com/hackariens/flutter/blob/develop/LICENSE) licensed.
 
 ## ✨ Contributors
 
-Thanks goes to these wonderful people
-([emoji key](https://allcontributors.org/docs/en/emoji-key)):
+Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
 <!-- prettier-ignore-start -->
@@ -91,11 +112,8 @@ Thanks goes to these wonderful people
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
 
-This project follows the
-[all-contributors](https://github.com/all-contributors/all-contributors)
-specification. Contributions of any kind welcome!
+This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
 
 ---
 
-_This README was generated with ❤️ by
-[readme-md-generator](https://github.com/kefranabg/readme-md-generator)_
+_This README was generated with ❤️ by [readme-md-generator](https://github.com/kefranabg/readme-md-generator)_

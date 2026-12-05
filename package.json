@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Template de nouveau projet flutter",
   "scripts": {
-    "release": "release-it"
+    "release": "release-it",
+    "hooks:install": "task hooks:install",
+    "prepare": "git config core.hooksPath .githooks && chmod +x .githooks/* 2>/dev/null || true"
   },
   "repository": {
     "type": "git",
