@@ -14,52 +14,12 @@ includes:
 
 vars:
   # Variables avec valeurs par défaut depuis .env ou valeurs de fallback
-  PROJECT_NAME: '{{.PROJECT_NAME | default "flutter"}}'
   ENVIRONMENT: '{{.ENVIRONMENT | default "development"}}'
   # Variables Flutter et Node.js depuis .env.example
   FLUTTER_VERSION: '{{.FLUTTER_VERSION | default "3.35.5"}}'
   NODE_VERSION: '{{.NODE_VERSION | default "20"}}'
 
 tasks:
-  default:
-    desc: "Affiche l'aide et les tâches disponibles"
-    silent: true
-    cmds:
-    - echo "🛠️  Collection de Taskfiles pour le développement"
-    - echo ""
-    - echo "Tâches globales disponibles :"
-    - task --list
-    - echo ""
-
-  lint:all:
-    desc: "Exécute tous les linters disponibles"
-    cmds:
-    - task: lint:yml
-      vars:
-        IGNORE_DIR: "taskfiles,apps"
-    - task: lint:md
-      vars:
-        IGNORE_DIR: "taskfiles,apps"
-    - task: lint:action
-
-  info:
-    desc: "Affiche les informations du projet avec les variables d'environnement"
-    silent: true
-    cmds:
-    - |
-      export PROJECT_VERSION=$(jq -r .version package.json)
-      echo "🛠️  {{.PROJECT_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
-      echo "Environnement: {{.ENVIRONMENT}}"
-      echo "Flutter version: {{.FLUTTER_VERSION}}"
-      echo "Node.js version: {{.NODE_VERSION}}"
-
-  help:
-    desc: "Affiche l'aide détaillée"
-    aliases: [ h ]
-    silent: true
-    cmds:
-    - task: default
-
   create:apps:
     desc: "Crée une nouvelle application Flutter dans apps (sans Docker)"
     preconditions:
@@ -75,10 +35,22 @@ tasks:
         echo "✅ Application Flutter créée dans apps/"
       fi
 
-  new:apps:
-    desc: "Alias de create:apps (sans Docker)"
+  default:
+    desc: "Affiche l'aide et les tâches disponibles"
+    silent: true
     cmds:
-    - task: create:apps
+    - echo "🛠️  Collection de Taskfiles pour le développement"
+    - echo ""
+    - echo "Tâches globales disponibles :"
+    - task --list
+    - echo ""
+
+  help:
+    desc: "Affiche l'aide détaillée"
+    aliases: [ h ]
+    silent: true
+    cmds:
+    - task: default
 
   hooks:install:
     desc: "Active les hooks Git versionnés (.githooks)"
@@ -92,3 +64,30 @@ tasks:
     cmds:
     - git config --unset core.hooksPath || true
     - echo "✅ Hooks Git désinstallés"
+
+  info:
+    desc: "Affiche les informations du projet avec les variables d'environnement"
+    silent: true
+    cmds:
+    - |
+      export PROJECT_VERSION=$(jq -r .version package.json)
+      echo "🛠️  {{.STACK_NAME}} v$PROJECT_VERSION - Collection de Taskfiles"
+      echo "Environnement: {{.ENVIRONMENT}}"
+      echo "Flutter version: {{.FLUTTER_VERSION}}"
+      echo "Node.js version: {{.NODE_VERSION}}"
+
+  lint:all:
+    desc: "Exécute tous les linters disponibles"
+    cmds:
+    - task: lint:yml
+      vars:
+        IGNORE_DIR: "taskfiles,apps"
+    - task: lint:md
+      vars:
+        IGNORE_DIR: "taskfiles,apps"
+    - task: lint:action
+
+  new:apps:
+    desc: "Alias de create:apps (sans Docker)"
+    cmds:
+    - task: create:apps
