@@ -19,8 +19,8 @@
   },
   "homepage": "https://github.com/hackariens/flutter#readme",
   "devDependencies": {
-    "cypress": "16.1.*",
+    "cypress": "16.5.*",
     "jscpd": "5.4.*",
-    "release-it": "21.1.*"
+    "release-it": "21.2.*"
   }
 }
