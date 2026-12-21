@@ -21,6 +21,6 @@
   "devDependencies": {
     "cypress": "16.1.*",
     "jscpd": "5.4.*",
-    "release-it": "21.1.*"
+    "release-it": "21.3.*"
   }
 }
